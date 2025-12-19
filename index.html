@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Advanced Weather App</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+<div class="app">
+
+  <!-- ALERT BANNER -->
+  <div id="alertBanner" class="alert hidden">
+    ⚠️ Weather Alert: Heavy Rain Expected
+  </div>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div>
+      <h1>Weather</h1>
+      <p class="hint">Search city or use location</p>
+    </div>
+
+    <div class="controls">
+      <input id="cityInput" type="text" placeholder="Dhaka" />
+      <button id="searchBtn"><i data-lucide="search"></i></button>
+      <button id="locBtn"><i data-lucide="map-pin"></i></button>
+    </div>
+
+    <div class="header-actions">
+      <button id="unitBtn">°C</button>
+      <button id="themeBtn"><i data-lucide="moon"></i></button>
+    </div>
+  </header>
+
+  <!-- ERROR -->
+  <div id="error" class="error"></div>
+
+  <!-- RECENT SEARCHES -->
+  <section class="card">
+    <h3>Recent Searches</h3>
+    <div id="recentList" class="chips"></div>
+  </section>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- CURRENT WEATHER -->
+    <section class="card weather-now">
+      <img id="icon" src="" alt="weather icon">
+
+      <div class="info">
+        <div class="top">
+          <span id="city" class="city">—</span>
+          <button id="favBtn"><i data-lucide="star"></i></button>
+        </div>
+
+        <div id="temp" class="temp">--°</div>
+        <div id="desc" class="desc">—</div>
+
+        <div class="meta">
+          <span><i data-lucide="droplets"></i> <span id="humidity">—</span></span>
+          <span><i data-lucide="wind"></i> <span id="wind">—</span></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOURLY FORECAST -->
+    <section class="card">
+      <h3>Hourly Forecast</h3>
+      <div id="hourly" class="scroll-row"></div>
+    </section>
+
+    <!-- DAILY FORECAST -->
+    <section class="card">
+      <h3>7-Day Forecast</h3>
+      <div id="forecast" class="scroll-row"></div>
+    </section>
+
+    <!-- DETAILS -->
+    <aside class="card details">
+      <div><i data-lucide="thermometer"></i> Feels Like: <span id="feels">—</span></div>
+      <div><i data-lucide="gauge"></i> Pressure: <span id="pressure">—</span></div>
+      <div><i data-lucide="eye"></i> Visibility: <span id="visibility">—</span></div>
+      <div><i data-lucide="sunrise"></i> Sunrise: <span id="sunrise">—</span></div>
+      <div><i data-lucide="sunset"></i> Sunset: <span id="sunset">—</span></div>
+    </aside>
+
+    <!-- SUN PATH -->
+    <section class="card">
+      <h3>Sun Path</h3>
+      <div class="sun-path">
+        <div class="sun-progress"></div>
+      </div>
+    </section>
+
+    <!-- AIR QUALITY -->
+    <section class="card aqi">
+      <h3>Air Quality</h3>
+      <div id="aqiValue" class="aqi-value">—</div>
+      <div id="aqiStatus" class="aqi-status">Unknown</div>
+    </section>
+
+  </main>
+
+  <!-- OFFLINE MESSAGE -->
+  <div id="offline" class="offline hidden">
+    You are offline. Showing last known data.
+  </div>
+
+</div>
+
+<script>
+  lucide.createIcons();
+</script>
+<script src="script.js"></script>
+</body>
+</html>

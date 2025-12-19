@@ -1,0 +1,305 @@
+:root {
+  --bg: #0f172a;
+  --card: #111827;
+  --text: #e5e7eb;
+  --muted: #9ca3af;
+  --accent: #3b82f6;
+  --danger: #ef4444;
+}
+
+/* RESET + BASE */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Poppins, sans-serif;
+  background: linear-gradient(180deg, #020617, #0f172a);
+  color: var(--text);
+  min-height: 100vh;
+  padding: 12px;
+  overflow-x: hidden;
+}
+
+/* APP WRAPPER */
+.app {
+  background: var(--card);
+  border-radius: 16px;
+  padding: 14px;
+  max-width: 900px;
+  margin: auto;
+}
+
+/* CENTER CONTAINER */
+.container {
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+/* HEADER */
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.header > div:first-child {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.hint {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.controls {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+input {
+  flex: 1;
+  min-width: 120px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: none;
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text);
+  font-size: 13px;
+  outline: none;
+  transition: background 0.2s, box-shadow 0.2s;
+}
+
+input::placeholder {
+  color: var(--muted);
+}
+
+input:focus {
+  background: rgba(255, 255, 255, 0.2);
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.3);
+}
+
+button {
+  border: none;
+  border-radius: 10px;
+  padding: 8px 12px;
+  cursor: pointer;
+  background: var(--accent);
+  color: white;
+  transition: background 0.2s, transform 0.1s;
+}
+
+button:hover {
+  background: #2563eb;
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+.header-actions {
+  display: flex;
+  gap: 8px;
+}
+
+/* ALERT */
+.alert {
+  background: var(--danger);
+  padding: 10px;
+  border-radius: 10px;
+  font-size: 13px;
+  margin-top: 10px;
+}
+
+/* MAIN */
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+/* CARD */
+.card {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 16px;
+  padding: 14px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+/* WEATHER NOW */
+.weather-now {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.weather-now img {
+  width: 72px;
+  flex-shrink: 0;
+}
+
+.city {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.temp {
+  font-size: 40px;
+  font-weight: 700;
+}
+
+.desc {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.meta {
+  display: flex;
+  gap: 14px;
+  font-size: 12px;
+  color: var(--muted);
+  flex-wrap: wrap;
+}
+
+/* SCROLL ROW */
+.scroll-row {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 6px;
+}
+
+.scroll-row div {
+  min-width: 72px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 8px;
+  text-align: center;
+  font-size: 12px;
+  scroll-snap-align: start;
+}
+
+/* DETAILS */
+.details div {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+/* AQI */
+.aqi-value {
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.aqi-status {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* SUN */
+.sun-path {
+  height: 6px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.sun-progress {
+  height: 100%;
+  width: 40%;
+  background: linear-gradient(90deg, #fde047, #f97316);
+  border-radius: 10px;
+}
+
+/* UTIL */
+.hidden {
+  display: none;
+}
+
+.error {
+  color: var(--danger);
+  font-size: 12px;
+}
+
+/* SMALL SCREENS */
+@media (max-width: 599px) {
+  .temp {
+    font-size: 32px;
+  }
+
+  .weather-now img {
+    width: 56px;
+  }
+
+  .card {
+    padding: 10px;
+  }
+}
+
+/* TABLET */
+@media (min-width: 600px) {
+  .main {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+}
+
+/* DESKTOP & LARGE SCREENS */
+@media (min-width: 768px) {
+  body {
+    padding: 0;
+  }
+
+  .app {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding: 28px 32px 60px;
+    border-radius: 0;
+  }
+
+  .container {
+    padding: 0 8px;
+  }
+
+  .header {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .main {
+    grid-template-columns: 2fr 1fr;
+    gap: 16px;
+  }
+
+  .card {
+    padding: 16px;
+  }
+
+  .weather-now {
+    flex-wrap: nowrap;
+  }
+}
+
+/* EXTRA LARGE (OPTIONAL) */
+@media (min-width: 1200px) {
+  .container {
+    max-width: 1100px;
+  }
+}
